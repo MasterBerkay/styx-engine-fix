@@ -26,6 +26,12 @@ The frame rate limit is written to `[Engine.Engine] MaxSmoothedFrameRate` in the
 when the DLL loads. `dinput8.dll` is a static import of `StyxGame.exe`, so this happens before the engine
 reads its config. All DirectInput exports are forwarded to the system `dinput8.dll`.
 
+## Borderless fullscreen
+
+With `[Display] Borderless=1` the game is set to windowed mode at start and its own window calls are hooked in
+the import table of `StyxGame.exe`, so it creates a frameless window that covers the monitor. Frame generation
+through OptiScaler needs this, as it cannot present in exclusive fullscreen. Off by default.
+
 ## Building and installing
 
 Visual Studio 2022 Build Tools (x64): `build.bat` → `bin\dinput8.dll`. No dependencies.
@@ -37,6 +43,8 @@ Copy `bin\dinput8.dll` and `dist\StyxEngineFix.ini` next to `Binaries\Win64\Styx
 FpsLimit=144     ; 0 = unlimited (game default 62)
 [Physics]
 PhysicsRate=62   ; physics steps per second, 0 = off
+[Display]
+Borderless=0     ; 1 = borderless fullscreen window
 ```
 
 A log is written to `StyxEngineFix.log` next to the DLL.
