@@ -34,7 +34,7 @@ through OptiScaler needs this, as it cannot present in exclusive fullscreen. Off
 
 ## Building and installing
 
-Visual Studio 2022 Build Tools (x64): `build.bat` → `bin\dinput8.dll`. No dependencies.
+Visual Studio 2022 or later with the C++ tools (x64): `build.bat` → `bin\dinput8.dll`. No dependencies.
 
 Copy `bin\dinput8.dll` and `dist\StyxEngineFix.ini` next to `Binaries\Win64\StyxGame.exe`:
 
@@ -48,6 +48,16 @@ Borderless=0     ; 1 = borderless fullscreen window
 ```
 
 A log is written to `StyxEngineFix.log` next to the DLL.
+
+## Steam launch options
+
+Library → right-click the game → Properties → General → Launch Options.
+
+| System | Launch options |
+|---|---|
+| Windows | none needed |
+| Linux (Proton), only this mod | `WINEDLLOVERRIDES="dinput8=n,b" %command%` |
+| Linux (Proton), with Styx Upscaler | `PROTON_FSR4_UPGRADE=1 WINEDLLOVERRIDES="dxgi,nvngx,dinput8=n,b" %command% -dx11` |
 
 ## License
 
